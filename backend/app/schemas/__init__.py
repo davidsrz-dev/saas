@@ -3,6 +3,15 @@ from app.schemas.barbershop import BarberShopCreate, BarberShopUpdate, BarberSho
 from app.schemas.auth import Token, TokenData
 from app.schemas.barber import BarberCreate, BarberUpdate, BarberResponse, BarberWithServices
 from app.schemas.service import ServiceCreate, ServiceUpdate, ServiceResponse, ServiceWithBarbers
+from app.schemas.client import ClientCreate, ClientUpdate, ClientResponse
+from app.schemas.appointment import (
+    AppointmentCreate, 
+    AppointmentUpdate, 
+    AppointmentResponse, 
+    AppointmentWithRelations,
+    AvailabilityRequest,
+    AvailabilityResponse
+)
 
 __all__ = [
     "UserCreate",
@@ -21,5 +30,14 @@ __all__ = [
     "ServiceUpdate",
     "ServiceResponse",
     "ServiceWithBarbers",
+    "ClientCreate",
+    "ClientUpdate",
+    "ClientResponse",
+    "AppointmentCreate",
+    "AppointmentUpdate",
+    "AppointmentResponse",
+    "AppointmentWithRelations",
+    "AvailabilityRequest",
+    "AvailabilityResponse",
 ]
 

@@ -33,7 +33,7 @@ class Service(Base):
     barbershop = relationship("BarberShop", back_populates="services")
     # Relación muchos a muchos con barberos
     barbers = relationship("Barber", secondary="barber_services", back_populates="services")
-    # appointments = relationship("Appointment", back_populates="service", cascade="all, delete-orphan")
+    appointments = relationship("Appointment", back_populates="service", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f"<Service {self.name}>"

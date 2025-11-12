@@ -77,7 +77,7 @@ async def update_my_barbershop(
         )
     
     # Actualizar solo los campos proporcionados
-    update_data = barbershop_data.dict(exclude_unset=True)
+    update_data = barbershop_data.model_dump(exclude_unset=True)
     for field, value in update_data.items():
         setattr(barbershop, field, value)
     

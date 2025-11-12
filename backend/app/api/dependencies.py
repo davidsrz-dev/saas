@@ -5,6 +5,7 @@ from uuid import UUID
 from app.core.database import get_db
 from app.core.security import decode_access_token
 from app.models.user import User
+from app.models.barbershop import BarberShop
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/login")
 
@@ -44,4 +45,15 @@ async def get_current_user(
         )
     
     return user
+
+
+def get_barbershop_for_user(user: User, db: Session) -> BarberShop:
+    """Helper para obtener la barbería del usuario"""
+    barbershop = db.query(BarberShop).filter(BarberShop.owner_id == user.id).first()
+    if not barbershop:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No tienes una barbería registrada. Primero crea una barbería."
+        )
+    return barbershop
 

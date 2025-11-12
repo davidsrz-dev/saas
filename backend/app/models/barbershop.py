@@ -41,7 +41,8 @@ class BarberShop(Base):
     owner = relationship("User", back_populates="barbershop")
     barbers = relationship("Barber", back_populates="barbershop", cascade="all, delete-orphan")
     services = relationship("Service", back_populates="barbershop", cascade="all, delete-orphan")
-    # appointments = relationship("Appointment", back_populates="barbershop", cascade="all, delete-orphan")
+    clients = relationship("Client", back_populates="barbershop", cascade="all, delete-orphan")
+    appointments = relationship("Appointment", back_populates="barbershop", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f"<BarberShop {self.name}>"

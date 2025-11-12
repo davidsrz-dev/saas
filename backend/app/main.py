@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import engine, Base
-from app.api.routes import auth, barbershops, barbers, services
+from app.api.routes import auth, barbershops, barbers, services, clients, appointments, notifications
 
 # Crear las tablas en la base de datos
 Base.metadata.create_all(bind=engine)
@@ -27,6 +27,9 @@ app.include_router(auth.router)
 app.include_router(barbershops.router)
 app.include_router(barbers.router)
 app.include_router(services.router)
+app.include_router(clients.router)
+app.include_router(appointments.router)
+app.include_router(notifications.router)
 
 
 @app.get("/")

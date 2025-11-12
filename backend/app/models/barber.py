@@ -30,7 +30,7 @@ class Barber(Base):
     barbershop = relationship("BarberShop", back_populates="barbers")
     # Relación muchos a muchos con servicios (la tabla barber_services está definida en service.py)
     services = relationship("Service", secondary="barber_services", back_populates="barbers")
-    # appointments = relationship("Appointment", back_populates="barber", cascade="all, delete-orphan")
+    appointments = relationship("Appointment", back_populates="barber", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f"<Barber {self.name}>"

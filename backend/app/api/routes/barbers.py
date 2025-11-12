@@ -4,24 +4,12 @@ from uuid import UUID
 from typing import List
 from app.core.database import get_db
 from app.models.user import User
-from app.models.barbershop import BarberShop
 from app.models.barber import Barber
 from app.models.service import Service
 from app.schemas.barber import BarberCreate, BarberUpdate, BarberResponse, BarberWithServices
-from app.api.dependencies import get_current_user
+from app.api.dependencies import get_current_user, get_barbershop_for_user
 
 router = APIRouter(prefix="/api/barbers", tags=["barbers"])
-
-
-def get_barbershop_for_user(user: User, db: Session) -> BarberShop:
-    """Helper para obtener la barbería del usuario"""
-    barbershop = db.query(BarberShop).filter(BarberShop.owner_id == user.id).first()
-    if not barbershop:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="No tienes una barbería registrada. Primero crea una barbería."
-        )
-    return barbershop
 
 
 @router.post("", response_model=BarberResponse, status_code=status.HTTP_201_CREATED)
@@ -50,16 +38,28 @@ async def create_barber(
     return new_barber
 
 
-@router.get("", response_model=List[BarberResponse])
+@router.get("", response_model=List[BarberWithServices])
 async def get_barbers(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    """Obtener todos los barberos de mi barbería"""
+    """Obtener todos los barberos de mi barbería con sus servicios"""
     barbershop = get_barbershop_for_user(current_user, db)
     
-    barbers = db.query(Barber).filter(Barber.barbershop_id == barbershop.id).all()
-    return barbers
+    barbers = db.query(Barber).options(joinedload(Barber.services)).filter(
+        Barber.barbershop_id == barbershop.id
+    ).all()
+    
+    # Serializar manualmente para evitar problemas con relaciones
+    from app.schemas.service import ServiceResponse
+    
+    result = []
+    for barber in barbers:
+        barber_data = BarberResponse.model_validate(barber).model_dump()
+        barber_data["services"] = [ServiceResponse.model_validate(s).model_dump() for s in barber.services]
+        result.append(BarberWithServices(**barber_data))
+    
+    return result
 
 
 @router.get("/{barber_id}", response_model=BarberWithServices)
